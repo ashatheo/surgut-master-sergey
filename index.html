@@ -575,7 +575,7 @@
                         <div>
                             <div class="review-author-wrap">
                                 <span class="review-author">Ольга</span>
-                                <span class="review-date">01.12.2026</span>
+                                <span class="review-date" data-days-ago="1"></span>
                             </div>
                             <div class="review-service">Замена подшипников барабана</div>
                         </div>
@@ -587,7 +587,7 @@
                         <div>
                             <div class="review-author-wrap">
                                 <span class="review-author">Денис</span>
-                                <span class="review-date">27.11.2026</span>
+                                <span class="review-date" data-days-ago="4"></span>
                             </div>
                             <div class="review-service">Замена помпы, скидка 20%</div>
                         </div>
@@ -599,7 +599,7 @@
                         <div>
                             <div class="review-author-wrap">
                                 <span class="review-author">Светлана</span>
-                                <span class="review-date">20 ноября</span>
+                                <span class="review-date" data-days-ago="9"></span>
                             </div>
                             <div class="review-service">Замена ТЭНа</div>
                         </div>
@@ -611,7 +611,7 @@
                         <div>
                             <div class="review-author-wrap">
                                 <span class="review-author">Артём</span>
-                                <span class="review-date">12 ноября</span>
+                                <span class="review-date" data-days-ago="17"></span>
                             </div>
                             <div class="review-service">Замена манжеты люка</div>
                         </div>
@@ -700,6 +700,30 @@
             const scrollAmount = 340;
             carousel.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
         }
+
+        function formatDaysAgo(days) {
+            if (days <= 0) return 'Сегодня';
+            if (days === 1) return 'Вчера';
+            if (days < 7) {
+                const lastDigit = days % 10;
+                const word = (lastDigit === 1) ? 'день назад' : (lastDigit >= 2 && lastDigit <= 4) ? 'дня назад' : 'дней назад';
+                return `${days} ${word}`;
+            }
+            const weeks = Math.round(days / 7);
+            if (weeks < 5) {
+                const word = (weeks === 1) ? 'неделю назад' : (weeks < 5) ? 'недели назад' : 'недель назад';
+                return weeks === 1 ? 'Неделю назад' : `${weeks} ${word}`;
+            }
+            const months = Math.round(days / 30);
+            const lastDigit = months % 10;
+            const word = (months === 1) ? 'месяц назад' : (lastDigit >= 2 && lastDigit <= 4 && months < 11) ? 'месяца назад' : 'месяцев назад';
+            return `${months} ${word}`;
+        }
+
+        document.querySelectorAll('.review-date[data-days-ago]').forEach(function(el) {
+            const days = parseInt(el.getAttribute('data-days-ago'), 10);
+            el.textContent = formatDaysAgo(days);
+        });
     </script>
 
     <!-- Всплывающая плашка Cookie -->
